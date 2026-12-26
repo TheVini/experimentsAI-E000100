@@ -1,0 +1,20 @@
+# E000100. Which tensors of the ternary character GPT (4 layers, d_model 128, Tiny Shakespeare) stay full precision, AdamW.
+# Model and schedule of E000029; tuning of E000096/E000095: 12 INDEPENDENT random-search trials per arm, 3 tuning seeds (score = mean validation loss), tuned at the same 1500 steps as the final runs.
+sampler_seed: 20261300
+n_trials: 12
+steps: 1500
+tune_seeds: [1000, 1001, 1002]
+batch_size: 64
+context: 128
+warmup_frac: 0.05
+final_seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+space:                       # log-uniform [low, high]; every arm tunes the same 3 hyperparameters (beta2 uniform)
+  lr: [1.0e-4, 1.0e-2]
+  wd: [1.0e-3, 3.0e-1]
+  beta2: [0.9, 0.999]
+arms:
+  fp: "full precision everywhere (reference)"
+  hid: "hidden matrices (qkv, proj, fc, out of the 4 blocks) ternary; token embedding and output head full precision (the E000029 model)"
+  all: "hidden matrices plus the token embedding and the output head ternary"
+  attn: "only the attention matrices (qkv, proj) ternary; MLP, embedding and head full precision"
+  mlp: "only the MLP matrices (fc, out) ternary; attention, embedding and head full precision"

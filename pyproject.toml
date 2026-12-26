@@ -1,0 +1,16 @@
+[project]
+name = "e100-ternary-gpt-which-tensors"
+version = "0.1.0"
+description = "ExperimentsAI E000100: which tensors of a ternary character GPT stay full precision"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch",
+    "torchvision",
+    "numpy",
+    "scipy",
+    "pyyaml",
+    "matplotlib",
+]
+
+[tool.uv]
+package = false

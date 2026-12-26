@@ -1,0 +1,21 @@
+{
+  "title": "E000100: Which tensors of a ternary character GPT should stay full precision? Embedding and output head, attention and MLP matrices ternarised separately",
+  "upload_type": "dataset",
+  "description": "BitNet b1.58 keeps the embedding and output head in higher precision, a BitNet variant of Mamba quantizes them, and a draft-model study keeps attention in higher precision, but we found no seeded, equal-budget toggle of these groups. In a 0.84-million-parameter character GPT on Tiny Shakespeare with absmean ternary weights, 12 independent tuning trials per arm and 16 final seeds, ternarising the token embedding and untied head on top of the hidden matrices raises the test loss by 0.084 nats/char (95% CI [0.052, 0.115]; margin 0.03; Holm p = 0.002) and saves 240 kilobits (13%), and ternarising only the MLP matrices is 0.067 nats/char worse than ternarising only the attention matrices ([0.034, 0.100]; margin 0.02; Holm p = 0.004). The penalties against full precision are +0.045 (attention only), +0.112 (MLP only), +0.101 (both) and +0.184 (everything). Scope is one small model, one corpus and one ternary scheme. Code in this record is released under the MIT License; text and results under CC BY 4.0.",
+  "creators": [
+    {
+      "name": "Gomes de Barros, Vinicius",
+      "orcid": "0009-0008-5124-9603"
+    }
+  ],
+  "keywords": [
+    "ternary",
+    "embedding",
+    "attention",
+    "MLP",
+    "ablation"
+  ],
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "publication_date": "2026-12-26"
+}
